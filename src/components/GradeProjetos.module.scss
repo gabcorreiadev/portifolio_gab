@@ -24,11 +24,24 @@
   color: var(--text-muted);
 }
 
+/* Barra com filtros (esquerda) e setas do carrossel (direita, só no mobile) */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+
+  &:empty {
+    display: none;
+  }
+}
+
 .filtros {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 32px;
 
   button {
     display: inline-flex;
@@ -56,6 +69,50 @@
   }
 }
 
+.setas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}
+
+.contador {
+  @include mono;
+  min-width: 48px;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.esq {
+  transform: rotate(180deg);
+}
+
+/* Grade no desktop; no mobile e tablet vira carrossel horizontal: 1 card por tela no celular, 2 no tablet */
 .grade {
   list-style: none;
   padding: 0;
@@ -63,6 +120,31 @@
   display: grid;
   gap: 20px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+
+  @include down($bp-md) {
+    display: flex;
+    // Respiro em cima para o card não ser cortado ao subir no hover/toque
+    padding: 8px 2px 16px;
+    margin-top: -8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > li {
+      flex: 0 0 86%;
+      scroll-snap-align: start;
+
+      @include up($bp-sm) {
+        flex-basis: calc((100% - 20px) / 2);
+      }
+    }
+  }
 }
 
 .card {

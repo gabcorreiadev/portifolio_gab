@@ -17,14 +17,6 @@ export const grupos: GrupoStack[] = [
     ],
   },
   {
-    titulo: "Design",
-    itens: [
-      { id: "figma", nome: "Figma" },
-      { id: "uxui", nome: "UX/UI" },
-      { id: "wcag", nome: "WCAG" },
-    ],
-  },
-  {
     titulo: "Cloud e ferramentas",
     itens: [
       { id: "aws", nome: "AWS" },
@@ -47,6 +39,14 @@ export const grupos: GrupoStack[] = [
       { id: "vitest", nome: "Vitest" },
       { id: "pocketbase", nome: "PocketBase" },
       { id: "netlify", nome: "Netlify" },
+    ],
+  },
+  {
+    titulo: "Design e UX",
+    itens: [
+      { id: "figma", nome: "Figma" },
+      { id: "uxui", nome: "UX/UI" },
+      { id: "wcag", nome: "WCAG" },
     ],
   },
 ];

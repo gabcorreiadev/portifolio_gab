@@ -13,7 +13,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
     if (jaNavegou) {
       setCortina(true);
       scrollParaTopo(true);
-      const t = setTimeout(() => setCortina(false), 900);
+      const t = setTimeout(() => setCortina(false), 480);
       return () => clearTimeout(t);
     }
     jaNavegou = true;

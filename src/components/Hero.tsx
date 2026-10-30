@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="aurora" aria-hidden><span /><span /><span /></div>
       <div className={styles.grid} aria-hidden />
       <div className={styles.bgText} aria-hidden data-hero-bg>
-        FRONT-END · UX/UI · ACESSIBILIDADE · FRONT-END · UX/UI
+        FRONT-END · REACT · ANGULAR · TYPESCRIPT · FRONT-END
       </div>
       <div className={`container ${styles.inner}`}>
         <div className={styles.texto} data-hero-texto>

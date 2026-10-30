@@ -17,7 +17,7 @@ export default function TrajetoriaPage() {
         <div className="aurora" aria-hidden><span /><span /><span /></div>
         <div className="container">
           <p className="eyebrow" data-reveal>Trajetória</p>
-          <h1 data-split>Três empresas, sempre entre design e código</h1>
+          <h1 data-split>Três empresas construindo produtos web</h1>
           <p className="lead" data-reveal>De 2023 até hoje: do primeiro curso no SENAI às plataformas de compliance da Be.Aliant.</p>
           {perfil.curriculo && (
             <div className="acoes" data-reveal>

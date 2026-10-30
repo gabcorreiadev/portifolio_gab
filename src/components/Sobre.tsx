@@ -19,7 +19,7 @@ export function SobreHeader() {
       <div className={`container ${styles.headerGrid}`}>
         <div>
           <p className="eyebrow" data-reveal>Sobre mim</p>
-          <h1 data-split>Design e código no mesmo lugar</h1>
+          <h1 data-split>Código que vira produto</h1>
           <p className="lead" data-reveal>{resumo[2]}</p>
           <p className={styles.meta} data-reveal>
             <span>{idade} anos</span>

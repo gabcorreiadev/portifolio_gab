@@ -407,6 +407,19 @@ html.lenis body {
   }
 }
 
+/* Carrosséis (useCarrossel): arrastar com o mouse. No toque o próprio navegador já arrasta. */
+[data-arrastavel] {
+  cursor: grab;
+}
+
+[data-arrastando] {
+  cursor: grabbing;
+  user-select: none;
+  // Sem snap nem scroll suave enquanto segue o mouse; ao soltar volta a encaixar no card
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
 /* Marquee infinito */
 .marquee {
   display: flex;
@@ -484,7 +497,7 @@ html.lenis body {
   pointer-events: none;
   background: var(--primary);
   transform-origin: top;
-  animation: curtain 0.75s cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: curtain 0.42s cubic-bezier(0.76, 0, 0.24, 1) both;
 
   &::after {
     content: "=>";
@@ -513,7 +526,7 @@ html.lenis body {
  * o wrapper virar bloco de contenção de position: fixed e quebraria os pins do GSAP.
  */
 .page-enter {
-  animation: pageEnter 0.7s 0.25s ease backwards;
+  animation: pageEnter 0.35s 0.05s ease backwards;
 }
 
 @keyframes pageEnter {

@@ -6,7 +6,7 @@ import { AlemDoCodigo, ComoTrabalho, Resumo, SobreHeader, Versiculo } from "@/co
 
 export const metadata: Metadata = {
   title: "Sobre",
-  description: "Quem é Gabriel Correia Reis: Desenvolvedor Front-End com base em UX/UI, stacks, soft skills e o que ele faz além do código.",
+  description: "Quem é Gabriel Correia Reis: Desenvolvedor Front-End, stacks, soft skills e o que ele faz além do código.",
   alternates: { canonical: "/sobre/" },
 };
 

@@ -11,9 +11,9 @@ const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], vari
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-mono", display: "swap" });
 
-const titulo = `${perfil.nome} — Desenvolvedor Front-End & UX/UI`;
+const titulo = `${perfil.nome} — Desenvolvedor Front-End`;
 const descricao =
-  "Portfólio de Gabriel Correia Reis, Desenvolvedor Front-End com base em UX/UI: React, Next.js, Angular, TypeScript, acessibilidade (WCAG) e AWS.";
+  "Portfólio de Gabriel Correia Reis, Desenvolvedor Front-End: React, Next.js, Angular, TypeScript, acessibilidade (WCAG) e AWS.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(perfil.site),
@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 };
 
 // Aplica o tema antes da primeira pintura (sem flash) e marca que o JS está ativo.
-const temaInicial = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('tema');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+const temaInicial = `(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('tema');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",

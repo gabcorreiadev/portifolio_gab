@@ -13,8 +13,8 @@ export function Manifesto() {
       <div className="container">
         <p className="eyebrow">O que eu faço</p>
         <p className={styles.manifestoTexto} data-fill-text>
-          Eu transformo protótipos em interfaces rápidas, acessíveis e fiéis ao design. Do Figma ao deploy, cada
-          detalhe pensado para quem usa o produto.
+          Eu escrevo código que vira produto: interfaces rápidas, acessíveis e bem estruturadas, com React, Angular e
+          TypeScript. Do componente ao deploy, cada detalhe pensado para quem usa.
         </p>
       </div>
     </section>
@@ -56,7 +56,7 @@ export function NumerosHome() {
       <div className="container">
         <div className="section-head">
           <p className="eyebrow" data-reveal>Em números</p>
-          <h2 id="numeros-titulo" data-split>Três anos entre design e código</h2>
+          <h2 id="numeros-titulo" data-split>Três anos escrevendo código</h2>
         </div>
         <Numeros />
       </div>
@@ -71,7 +71,7 @@ export function ProjetosHorizontal() {
       <div className={`container ${styles.hscrollHead}`}>
         <div>
           <p className="eyebrow">Projetos</p>
-          <h2 id="projetos-home">Do Figma ao deploy</h2>
+          <h2 id="projetos-home">Do código ao deploy</h2>
         </div>
         <Link href="/projetos/" className="btn btn-ghost" data-magnetic>
           Todos os projetos <Icon name="arrowRight" />

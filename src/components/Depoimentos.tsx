@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { depoimentos, type Depoimento } from "@/data/depoimentos";
 import { empresas } from "@/data/experiencia";
+import { useCarrossel } from "@/lib/useCarrossel";
 import { iniciais } from "@/lib/utils";
 import Icon from "./Icon";
 import SmartImage from "./SmartImage";
@@ -18,8 +19,7 @@ const TEXTO_EXEMPLO =
 export default function Depoimentos() {
   const [preview, setPreview] = useState(false);
   const [filtro, setFiltro] = useState<string>("Todas");
-  const trilho = useRef<HTMLUListElement>(null);
-  const [nav, setNav] = useState({ atual: 1, total: 1, inicio: true, fim: true });
+  const { trilho, nav, mover } = useCarrossel<HTMLUListElement>(`${filtro}|${preview}`);
 
   useEffect(() => {
     setPreview(new URLSearchParams(window.location.search).get("preview") === "depoimentos");
@@ -35,37 +35,6 @@ export default function Depoimentos() {
 
   const filtros = ["Todas", ...empresas.filter((e) => lista.some((d) => d.empresa === e))];
   const visiveis = filtro === "Todas" ? lista : lista.filter((d) => d.empresa === filtro);
-
-  // Estado das setas e do contador do carrossel
-  const atualizar = useCallback(() => {
-    const el = trilho.current;
-    if (!el) return;
-    const card = el.firstElementChild as HTMLElement | null;
-    const passo = card ? card.offsetWidth + 20 : el.clientWidth;
-    const porTela = Math.max(1, Math.round(el.clientWidth / passo));
-    const total = Math.max(1, el.children.length - porTela + 1);
-    const atual = Math.min(total, Math.round(el.scrollLeft / passo) + 1);
-    setNav({ atual, total, inicio: el.scrollLeft < 8, fim: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
-  }, []);
-
-  useEffect(() => {
-    const el = trilho.current;
-    if (!el) return;
-    el.scrollTo({ left: 0 });
-    atualizar();
-    el.addEventListener("scroll", atualizar, { passive: true });
-    window.addEventListener("resize", atualizar);
-    return () => {
-      el.removeEventListener("scroll", atualizar);
-      window.removeEventListener("resize", atualizar);
-    };
-  }, [atualizar, filtro, lista]);
-
-  const mover = (dir: 1 | -1) => {
-    const el = trilho.current;
-    const card = el?.firstElementChild as HTMLElement | null;
-    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: "smooth" });
-  };
 
   if (lista.length === 0) return null;
 

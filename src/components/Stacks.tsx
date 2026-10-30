@@ -9,7 +9,7 @@ export default function Stacks() {
         <div className="section-head">
           <p className="eyebrow" data-reveal>Stacks</p>
           <h2 id="stacks-titulo" data-split>Ferramentas do dia a dia</h2>
-          <p data-reveal>Do protótipo no Figma ao deploy na AWS, com acessibilidade em todo o caminho.</p>
+          <p data-reveal>Do componente ao deploy na AWS, com testes, boas práticas e acessibilidade em todo o caminho.</p>
         </div>
 
         <div className={styles.grupos}>

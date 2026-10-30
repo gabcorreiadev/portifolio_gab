@@ -59,6 +59,6 @@ Os efeitos ficam todos em `src/components/Effects.tsx` e são ligados por atribu
 - Atualizar `contribuicoes` em `src/data/github.ts` de tempos em tempos (repositórios e seguidores atualizam sozinhos).
 - Confirmar o título do cargo na Revizia e a instituição da formação Azure.
 - Conferir a redação NAA dos versículos e completar a lista.
-- Depoimentos: publicados Gabriel Neves, Guilherme Zalla e Widiney Interaminense; faltam os textos dos outros 6.
+- Depoimentos: publicados Wesley Passos, Gabriel Neves, Ricardo Santos, Widiney Interaminense, Isabela Delgado e Guilherme Zalla; faltam Leonardo Leal, Thaís Fonseca, Vagner e Guilherme Ferreira.
 - Corrigir no PDF do currículo: GitHub (biel5z → gabcorreiadev), “OBEJTIVO” e o cargo da Revizia.
 - `src/components/Motion.tsx` não é mais usado e pode ser apagado.

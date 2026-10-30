@@ -19,7 +19,7 @@ export default function ProjetosPage() {
         <div className="aurora" aria-hidden><span /><span /><span /></div>
         <div className="container">
           <p className="eyebrow" data-reveal>Projetos</p>
-          <h1 data-split>Do Figma ao deploy</h1>
+          <h1 data-split>Do código ao deploy</h1>
           <p className="lead" data-reveal>
             {projetos.length} sites publicados: primeiro os destaques, depois todos os outros em cards, com filtro por tecnologia.
           </p>

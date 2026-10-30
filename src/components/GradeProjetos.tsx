@@ -3,12 +3,14 @@
 import { useMemo, useState } from "react";
 import { projetos } from "@/data/projetos";
 import { nomeStack } from "@/data/stacks";
+import { useCarrossel } from "@/lib/useCarrossel";
 import Icon from "./Icon";
 import styles from "./GradeProjetos.module.scss";
 
 /**
  * Todos os projetos que não estão em destaque, em cards, com filtro por tecnologia.
- * Escala bem: com 10, 20 ou 30 projetos a página continua do mesmo tamanho por linha.
+ * Escala bem: no desktop é uma grade; no mobile vira carrossel de arrastar (como os depoimentos),
+ * então a página não cresce a cada projeto novo.
  */
 export default function GradeProjetos() {
   const lista = projetos.filter((p) => !p.destaque);
@@ -22,6 +24,7 @@ export default function GradeProjetos() {
   }, [lista]);
 
   const visiveis = filtro === "todas" ? lista : lista.filter((p) => p.stacks.includes(filtro));
+  const { trilho, nav, mover } = useCarrossel<HTMLUListElement>(filtro, { arrastar: true });
   if (lista.length === 0) return null;
 
   return (
@@ -37,22 +40,36 @@ export default function GradeProjetos() {
           </p>
         </div>
 
-        {filtros.length > 1 && (
-          <div className={styles.filtros} role="group" aria-label="Filtrar projetos por tecnologia" data-reveal>
-            <button type="button" aria-pressed={filtro === "todas"} className={filtro === "todas" ? styles.ativo : ""}
-              onClick={() => setFiltro("todas")}>
-              Todas
-            </button>
-            {filtros.map((s) => (
-              <button key={s} type="button" aria-pressed={filtro === s} className={filtro === s ? styles.ativo : ""}
-                onClick={() => setFiltro(s)}>
-                <Icon name={s} size={15} /> {nomeStack(s)}
+        <div className={styles.barra}>
+          {filtros.length > 1 && (
+            <div className={styles.filtros} role="group" aria-label="Filtrar projetos por tecnologia" data-reveal>
+              <button type="button" aria-pressed={filtro === "todas"} className={filtro === "todas" ? styles.ativo : ""}
+                onClick={() => setFiltro("todas")}>
+                Todas
               </button>
-            ))}
-          </div>
-        )}
+              {filtros.map((s) => (
+                <button key={s} type="button" aria-pressed={filtro === s} className={filtro === s ? styles.ativo : ""}
+                  onClick={() => setFiltro(s)}>
+                  <Icon name={s} size={15} /> {nomeStack(s)}
+                </button>
+              ))}
+            </div>
+          )}
+          {/* Só aparece quando a lista rola na horizontal, ou seja, no mobile */}
+          {nav.total > 1 && (
+            <div className={styles.setas}>
+              <span className={styles.contador} aria-live="polite">{nav.atual} / {nav.total}</span>
+              <button type="button" onClick={() => mover(-1)} disabled={nav.inicio} aria-label="Projeto anterior">
+                <Icon name="arrowRight" size={18} className={styles.esq} />
+              </button>
+              <button type="button" onClick={() => mover(1)} disabled={nav.fim} aria-label="Próximo projeto">
+                <Icon name="arrowRight" size={18} />
+              </button>
+            </div>
+          )}
+        </div>
 
-        <ul className={styles.grade}>
+        <ul className={styles.grade} ref={trilho}>
           {visiveis.map((p) => (
             <li key={p.slug} className={styles.card} data-spot>
               <a href={p.url} target="_blank" rel="noopener noreferrer" className={styles.banner} tabIndex={-1} aria-hidden>

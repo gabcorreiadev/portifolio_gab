@@ -1,10 +1,10 @@
 export const perfil = {
   nome: "Gabriel Correia Reis",
   primeiroNome: "Gabriel",
-  cargo: "Desenvolvedor Front-End & Design UX/UI",
+  cargo: "Desenvolvedor Front-End",
   fraseApoio:
-    "Crio interfaces rápidas, acessíveis e fiéis ao design, do protótipo no Figma ao deploy na nuvem.",
-  focos: ["Front-End", "UX/UI", "Acessibilidade"],
+    "Desenvolvo interfaces rápidas, acessíveis e bem estruturadas com React, Angular e TypeScript, do componente ao deploy na nuvem.",
+  focos: ["React & Angular", "TypeScript", "Acessibilidade"],
   nascimento: "2004-12-05",
   naAreaDesde: "2023-09-01",
   site: "https://gabcorreia.com.br",
@@ -46,8 +46,8 @@ export const softSkills = [
 export const conceitos = ["Clean Code", "APIs REST", "Componentização", "Metodologias Ágeis (Kanban)"];
 
 export const resumo = [
-  "Sou Desenvolvedor Front-End e comecei na tecnologia em 2023, aos 18 anos, no curso de Web Design Front-End do SENAI. Ali descobri minha vocação: construir interfaces que unem bom design e código bem feito.",
-  "Passei pelo UX Design na Paynet e pela engenharia de uma plataforma SaaS tributária na Revizia. Hoje, na Be.Aliant, desenvolvo e sustento plataformas de compliance e canais de denúncia corporativos. No dia a dia trabalho com JavaScript, TypeScript, React e Angular, aplico diretrizes de acessibilidade (WCAG) e faço deploy na AWS.",
+  "Sou Desenvolvedor Front-End e comecei na tecnologia em 2023, aos 18 anos, no curso de Web Design Front-End do SENAI. Ali descobri minha vocação: escrever código que vira produto, usado por pessoas de verdade.",
+  "Comecei na Paynet e passei pela engenharia de uma plataforma SaaS tributária na Revizia, com Angular e TypeScript consumindo APIs em Java. Hoje, na Be.Aliant, desenvolvo e sustento plataformas de compliance e canais de denúncia corporativos. No dia a dia trabalho com JavaScript, TypeScript, React e Angular, aplico diretrizes de acessibilidade (WCAG) e faço deploy na AWS.",
   "Gosto de traduzir problemas reais de quem usa o produto em interfaces simples, seguras e escaláveis.",
 ];
 

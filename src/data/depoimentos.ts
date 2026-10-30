@@ -13,6 +13,17 @@ export type Depoimento = {
 
 export const depoimentos: Depoimento[] = [
   {
+    slug: "wesley-passos",
+    nome: "Wesley Faria Passos",
+    cargo: "Customer Support Manager",
+    empresa: "Be.Aliant",
+    selo: "Gestor",
+    linkedin: "https://www.linkedin.com/in/wesleyfariapassos/",
+    foto: "/img/depoimentos/wesley-passos.webp",
+    texto:
+      "Registro meu reconhecimento pelo profissionalismo do Gabriel como Desenvolvedor Front-End Júnior na Be.Aliant. Ele demonstra excelente capacidade técnica, agilidade e domínio das tecnologias, conduz as demandas com rapidez e apresenta soluções para os desafios do dia a dia. Também se destaca pela postura colaborativa, pelo bom humor e pela disposição em contribuir além das suas atribuições. Um profissional importante para o time.",
+  },
+  {
     slug: "leonardo-leal",
     nome: "Leonardo Leal Araújo",
     cargo: "Desenvolvedor",
@@ -47,7 +58,8 @@ export const depoimentos: Depoimento[] = [
     empresa: "Revizia",
     linkedin: "https://www.linkedin.com/in/ricardo-asantos/",
     foto: "/img/depoimentos/ricardo-santos.webp",
-    texto: "",
+    texto:
+      "Tive o prazer de trabalhar com o Gabriel na Revizia, onde eu atuava no back-end e ele no front-end. Como a maior parte das nossas entregas era feita em conjunto, acompanhei de perto o trabalho dele no dia a dia, e posso dizer que foi uma das parcerias mais produtivas que já tive.",
   },
   {
     slug: "vagner-cavalheri",
@@ -77,7 +89,8 @@ export const depoimentos: Depoimento[] = [
     empresa: "Revizia",
     linkedin: "https://www.linkedin.com/in/isabela-delgado-764289239/",
     foto: "/img/depoimentos/isabela-delgado.webp",
-    texto: "",
+    texto:
+      "Tive o prazer de trabalhar com o Gabriel na Revizia e foi muito gratificante acompanhar seu desenvolvimento profissional. Sempre se destacou pela pontualidade, proatividade, dedicação e, principalmente, pela rapidez com que aprendia coisas novas. Está sempre disposto a ajudar e a contribuir com o time, tornando o dia a dia mais leve e colaborativo. Não tenho dúvidas de que terá um futuro profissional brilhante!",
   },
   {
     slug: "guilherme-ferreira",
