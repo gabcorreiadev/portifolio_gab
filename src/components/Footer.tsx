@@ -22,7 +22,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.marca}>
-          <p className={styles.frase}>Interfaces rápidas, acessíveis e fiéis ao design.</p>
+          <p className={styles.frase}>Interfaces rápidas, acessíveis e bem estruturadas.</p>
           <a className="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-magnetic>
             <Icon name="whatsapp" /> Vamos conversar <span className="sr-only">(abre em nova aba)</span>
           </a>

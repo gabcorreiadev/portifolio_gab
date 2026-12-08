@@ -489,52 +489,6 @@ html.lenis body {
   }
 }
 
-/* Transição entre páginas */
-.page-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  pointer-events: none;
-  background: var(--primary);
-  transform-origin: top;
-  animation: curtain 0.42s cubic-bezier(0.76, 0, 0.24, 1) both;
-
-  &::after {
-    content: "=>";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font-family: var(--font-mono), monospace;
-    font-size: 2.5rem;
-    font-weight: 600;
-    color: var(--on-primary);
-  }
-}
-
-@keyframes curtain {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(0);
-  }
-}
-
-/*
- * Entrada da página: SÓ opacidade. Um transform (mesmo terminado, com fill-mode) faria
- * o wrapper virar bloco de contenção de position: fixed e quebraria os pins do GSAP.
- */
-.page-enter {
-  animation: pageEnter 0.35s 0.05s ease backwards;
-}
-
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-  }
-}
-
 /* CTA final reutilizável */
 .cta-final {
   text-align: center;
@@ -566,10 +520,6 @@ html.lenis body {
   .marquee-track,
   .shine {
     animation: none !important;
-  }
-
-  .page-curtain {
-    display: none;
   }
 }
 

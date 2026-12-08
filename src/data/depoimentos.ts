@@ -99,7 +99,8 @@ export const depoimentos: Depoimento[] = [
     empresa: "Paynet",
     linkedin: "https://www.linkedin.com/in/guilherme-f-s/",
     foto: "/img/depoimentos/guilherme-ferreira.webp",
-    texto: "",
+    texto:
+      "Tive a oportunidade de trabalhar com o Gabriel, e foi um prazer compartilhar ideias e o ambiente de trabalho com ele. É um profissional muito dedicado, sempre disposto a aprender, com uma facilidade enorme de absorver novos conhecimentos e muito interesse em contribuir e interagir ao longo dos projetos. Recomendo de olhos fechados!",
   },
   {
     slug: "guilherme-zalla",

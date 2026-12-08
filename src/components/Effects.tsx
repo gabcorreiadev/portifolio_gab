@@ -7,6 +7,8 @@ import { getLenis, setLenis } from "@/lib/scroll";
 // A posição de scroll é restaurada por nós (depois que pins e efeitos existem), não pelo navegador.
 const CHAVE_SCROLL = "scroll-pos";
 let restaurado = false;
+// Quantas páginas já montaram os efeitos. Da segunda em diante (troca de aba), as entradas são mais curtas.
+let paginasMontadas = 0;
 
 /**
  * Motor de animações do site (GSAP + ScrollTrigger + SplitText + Lenis).
@@ -116,6 +118,10 @@ export default function Effects() {
       await document.fonts?.ready;
       if (cancelado) return;
 
+      // Primeira visita: entradas completas. Troca de aba: tudo bem mais curto para a página "chegar" rápido.
+      const rapido = paginasMontadas++ > 0;
+      const d = (seg: number) => (rapido ? seg * 0.5 : seg);
+
       const mm = gsap.matchMedia();
       const splits: SplitText[] = [];
       const intervals: number[] = [];
@@ -125,8 +131,8 @@ export default function Effects() {
       const ctx = gsap.context(() => {
         /* ---------- Hero ---------- */
         const entradaHero = () => {
-          gsap.from("[data-hero]", { y: 40, opacity: 0, duration: 1, ease: "power4.out", stagger: 0.09 });
-          gsap.from("[data-hero-foto]", { y: 60, opacity: 0, scale: 0.92, duration: 1.3, ease: "power4.out", delay: 0.1 });
+          gsap.from("[data-hero]", { y: 40, opacity: 0, duration: d(1), ease: "power4.out", stagger: d(0.09) });
+          gsap.from("[data-hero-foto]", { y: 60, opacity: 0, scale: 0.92, duration: d(1.3), ease: "power4.out", delay: d(0.1) });
         };
         if (document.querySelector("[data-hero]")) {
           if (document.documentElement.classList.contains("pronto")) entradaHero();
@@ -151,9 +157,9 @@ export default function Effects() {
           splits.push(s);
           gsap.from(s.words, {
             yPercent: 110,
-            duration: 1.1,
+            duration: d(1.1),
             ease: "power4.out",
-            stagger: 0.06,
+            stagger: d(0.06),
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
           });
         });
@@ -181,12 +187,12 @@ export default function Effects() {
         });
 
         /* ---------- Reveal ---------- */
-        gsap.set("[data-reveal]", { opacity: 0, y: 40 });
+        gsap.set("[data-reveal]", { opacity: 0, y: rapido ? 20 : 40 });
         ScrollTrigger.batch("[data-reveal]", {
           start: "top 90%",
           once: true,
           onEnter: (els) =>
-            gsap.to(els, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: true }),
+            gsap.to(els, { y: 0, opacity: 1, duration: d(0.9), ease: "power3.out", stagger: d(0.08), overwrite: true }),
         });
 
         /* ---------- Parallax ---------- */
