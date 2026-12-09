@@ -57,7 +57,7 @@ export const curiosidades: Curiosidade[] = [
   { tema: "Música", icone: "music", texto: "Sou músico: toco bateria e canto na igreja." },
   { tema: "Games", icone: "gamepad", texto: "Gamer de carteirinha: Warzone, FIFA e Homem-Aranha estão sempre na rotação." },
   { tema: "Futebol", icone: "ball", texto: "Palmeirense e apaixonado por futebol, tanto para assistir quanto para jogar." },
-  { tema: "Jiu-jítsu", icone: "belt", texto: "Faixa branca 1º grau, treinando desde maio de 2026." },
+  { tema: "Jiu-jítsu", icone: "belt", texto: "Faixa branca 2º grau, conquistado no dia do meu aniversário. Treino desde maio de 2026." },
   { tema: "Viagens", icone: "plane", texto: "Amo viajar e conhecer lugares novos." },
   { tema: "Família", icone: "heart", texto: "Nada substitui um bom tempo em família." },
 ];

@@ -11,7 +11,7 @@ import styles from "./Sobre.module.scss";
 export function SobreHeader() {
   const [hoje, setHoje] = useState<Date | null>(null);
   useEffect(() => setHoje(new Date()), []);
-  const idade = calcularIdade(perfil.nascimento, hoje ?? new Date("2026-10-13"));
+  const idade = calcularIdade(perfil.nascimento, hoje ?? new Date("2026-12-09"));
 
   return (
     <header className={`page-header ${styles.header}`}>

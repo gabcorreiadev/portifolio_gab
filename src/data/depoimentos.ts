@@ -30,7 +30,8 @@ export const depoimentos: Depoimento[] = [
     empresa: "Be.Aliant",
     linkedin: "https://www.linkedin.com/in/leonardo-leal-ara%C3%BAjo/",
     foto: "/img/depoimentos/leonardo-leal.webp",
-    texto: "",
+    texto:
+      "Trabalhar com o Gabriel é muito bom. Além de ótimo profissional, ele é uma excelente pessoa: fácil de trabalhar, leve no dia a dia e sempre disposto a ajudar. Sempre que eu ou o time precisamos, ele está de prontidão.",
   },
   {
     slug: "thais-fonseca",
